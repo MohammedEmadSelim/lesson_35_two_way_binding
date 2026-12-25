@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var selectedColor : Color = .red
     @State private var selectedDate : Date = Date()
     @State private var stepperValue = 1
+    @State private var sliderValue : Double = 50
     var body: some View {
         VStack {
             Text("press count:\(counter)")
@@ -44,11 +45,25 @@ struct ContentView: View {
             Text("date: \(selectedDate.formatted(date: .abbreviated, time: .shortened))")
             
             Spacer()
-
+            
             Stepper("Stepper value \(stepperValue)", value: $stepperValue,in: 1...10)
             
             Spacer()
-
+            
+            Slider(value: $sliderValue, in:
+                    
+                    0...100) {
+                // accessibilty label
+            } minimumValueLabel: {
+                
+                Image(systemName: "speaker.minus")
+            } maximumValueLabel: {
+                Image(systemName: "speaker.plus")
+            }
+            Text("value : \(Int(sliderValue))")
+            
+            
+            Spacer()
             
         }
         .padding()
