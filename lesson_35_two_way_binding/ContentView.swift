@@ -8,12 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var counter = 0
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+           Text("press count:\(counter)")
+                .font(.system(size: 28,weight: .regular))
+            
+            Button ("press me"){
+                counter = counter + 1
+            }
+            .buttonStyle(.borderedProminent)
+            
         }
         .padding()
     }
